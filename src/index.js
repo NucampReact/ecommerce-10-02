@@ -1,17 +1,12 @@
-import React from 'react';
+import React from 'react'; // Importing the React object from the react library in node_modules
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import './index.css'; // Import entire contents of a file
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Home from './Home'; // import from a local JS file
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+// Setting up the React Root Element
+const root = ReactDOM.createRoot(document.getElementById('main'));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  <Home /> // NOT HTML, it's JSX (JavaScript XML)
+  // <App /> = Rendering the component, App()
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
