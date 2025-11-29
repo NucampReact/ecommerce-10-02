@@ -2,11 +2,23 @@ import React from 'react'; // Importing the React object from the react library 
 import ReactDOM from 'react-dom/client';
 import './index.css'; // Import entire contents of a file
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Home from './Home'; // import from a local JS file
+import Home from './pages/Home'; // import from a local JS file
+import Navigation from './components/Navigation';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Shop from './pages/Shop';
+import ProductDetails from './pages/ProductDetails';
 
 // Setting up the React Root Element
 const root = ReactDOM.createRoot(document.getElementById('main'));
 root.render(
-  <Home /> // NOT HTML, it's JSX (JavaScript XML)
-  // <App /> = Rendering the component, App()
+  <div>
+    <BrowserRouter>
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/shop/:productName" element={<ProductDetails />} />
+      </Routes>
+    </BrowserRouter>
+  </div>
 );
