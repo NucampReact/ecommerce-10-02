@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardHeader, CardBody, CardFooter, Button } from 'reactstrap';
+import NewProduct from './NewProduct';
 
 /*
   Hooks: A way to communicate to some other framework/code
@@ -77,17 +78,19 @@ function Products(props) {
   }
 
   return (
-    <Card>
-      <CardHeader>Product List</CardHeader>
-      <CardBody>
-        <h4>Total Items In Cart: {totalCount}</h4>
-        <h5>Cart:</h5>
-        {showCart()}
-        {props.products.map(product =>
-          featuredProduct(product)
-        )}
-      </CardBody>
-    </Card>
+    <div>
+      <Card>
+        <CardHeader>Product List</CardHeader>
+        <CardBody>
+          <h4>Total Items In Cart: {totalCount}</h4>
+          <h5>Cart:</h5>
+          {showCart()}
+          {props.products.map(product =>
+            featuredProduct(product)
+          )}
+        </CardBody>
+      </Card>
+    </div>
   )
 }
 

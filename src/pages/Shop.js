@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Products from '../components/Products';
 import Blaziken from '../images/blaziken.jpg';
 import Charizard from '../images/charzard.jpg';
 import Eevee from '../images/eevee.jpg';
+import NewProduct from '../components/NewProduct';
 
-const allProducts = [
+const defaultProducts = [
   {
     title: 'Charizard',
     image: Charizard,
@@ -29,7 +30,20 @@ const allProducts = [
 ]
 
 function Shop() {
-  return <Products products={allProducts} />
+  const [products, setProducts] = useState(defaultProducts)
+
+  const addProduct = (newProduct) => {
+    // Update the products array
+    const newProducts = [newProduct, ...products]
+    setProducts(newProducts);
+  }
+
+  return (
+    <>
+      <NewProduct onSubmit={addProduct} />
+      <Products products={products} />
+    </>
+  )
 }
 
 export default Shop;
