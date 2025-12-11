@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Form, FormGroup, Input, Label, Card, CardBody, CardHeader, CardFooter, Button, Alert } from 'reactstrap';
 
 /*
@@ -63,56 +63,32 @@ const NewProduct = (props) => {
     // setName(event.target.value)
     let value = event.target.value;
     let regex = /^[A-Za-z]{3,30}$/;
+
+    const newValidations = {...formValidations, name: { value: value, valid: (regex.test(value) ? true : false) } };
+    setFormValidations(newValidations);
     
-    if (regex.test(value)) {
-      console.log('Name passes validation rules');
-      // Update the formValidations object
-      const newValidations = {...formValidations, name: { value: value, valid: true } };
-      setFormValidations(newValidations);
-    } else {
-      console.warn('Name does not meet requirements');
-      const newValidations = {...formValidations, name: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
   }
 
   const handlePrice = (event) => {
     let value = event.target.value;
     let regex = /^[0-9]+\.[0-9]{2}$/;
 
-    if (regex.test(value) && parseFloat(value) > 0) {
-      const newValidations = {...formValidations, price: { value: value, valid: true }};
-      setFormValidations(newValidations);
-    } else {
-      const newValidations = {...formValidations, price: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
+    const newValidations = {...formValidations, price: { value: value, valid: (regex.test(value) ? true : false) }};
+    setFormValidations(newValidations);
   }
 
   const handleStockCount = (event) => {
     let value = event.target.value;
     let regex = /\d+/;
 
-    if (regex.test(value) && parseFloat(value) > 0) {
-      const newValidations = {...formValidations, stock_count: { value: value, valid: true }};
-      setFormValidations(newValidations);
-    } else {
-      const newValidations = {...formValidations, stock_count: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
+    const newValidations = {...formValidations, stock_count: { value: value, valid: (regex.test(value) ? true : false) }};
   }
 
   const handleImage = (event) => {
     let value = event.target.value;
     let regex = /(https?:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/;
 
-    if (regex.test(value)) {
-      const newValidations = {...formValidations, image: { value: value, valid: true }};
-      setFormValidations(newValidations);
-    } else {
-      const newValidations = {...formValidations, image: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
+    const newValidations = {...formValidations, image: { value: value, valid: (regex.test(value) ? true : false) }};
   }
 
   console.log('formValidations', formValidations);
