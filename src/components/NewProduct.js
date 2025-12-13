@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Form, FormGroup, Input, Label, Card, CardBody, CardHeader, CardFooter, Button, Alert } from 'reactstrap';
+import { useDispatch } from 'react-redux';
 
 /*
   Name = Minimum 3 characters, Max 30
@@ -15,6 +16,8 @@ const NewProduct = (props) => {
     name: {}, price: {}, stock_count: {}, image: {}
   });
 
+  const dispatcher = useDispatch();
+
   /*
     useEffect() hook: Allows you to take action as a result of React Component events
     - Run custom code on the first time the component loads
@@ -28,14 +31,14 @@ const NewProduct = (props) => {
         null/undefined = Every render
         [x, y, z] = Render only when x, y, or z change
   */
-  useEffect(() => {
-    setInterval(() => {
-      setClock((prevClock) => prevClock + 1);
-    }, 1000);
+  // useEffect(() => {
+  //   setInterval(() => {
+  //     setClock((prevClock) => prevClock + 1);
+  //   }, 1000);
 
-    // Make API call
-    // Go fetch data
-  }, []);
+  //   // Make API call
+  //   // Go fetch data
+  // }, []);
 
   // useEffect(() => {
   //   // Run regex validations only when name is updated
@@ -59,58 +62,20 @@ const NewProduct = (props) => {
     }
   */
 
-  const handleName = (event) => {
-    // setName(event.target.value)
-    let value = event.target.value;
-    let regex = /^[A-Za-z]{3,30}$/;
-    
-    if (regex.test(value)) {
-      console.log('Name passes validation rules');
-      // Update the formValidations object
-      const newValidations = {...formValidations, name: { value: value, valid: true } };
-      setFormValidations(newValidations);
+  const REGEX = {
+    name: /^[A-Za-z]{3,30}$/,
+    price: /^[0-9]+\.[0-9]{2}$/,
+    stock_count: /\d+/,
+    image: /(https?:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/
+  }
+
+  const handleInput = (event) => {
+    if (REGEX[event.target.name].test(event.target.value)) {
+      const newValidations = { ...formValidations, [event.target.name]: { value: event.target.value, valid: true } };
+      setFormValidations(newValidations)
     } else {
       console.warn('Name does not meet requirements');
-      const newValidations = {...formValidations, name: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
-  }
-
-  const handlePrice = (event) => {
-    let value = event.target.value;
-    let regex = /^[0-9]+\.[0-9]{2}$/;
-
-    if (regex.test(value) && parseFloat(value) > 0) {
-      const newValidations = {...formValidations, price: { value: value, valid: true }};
-      setFormValidations(newValidations);
-    } else {
-      const newValidations = {...formValidations, price: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
-  }
-
-  const handleStockCount = (event) => {
-    let value = event.target.value;
-    let regex = /\d+/;
-
-    if (regex.test(value) && parseFloat(value) > 0) {
-      const newValidations = {...formValidations, stock_count: { value: value, valid: true }};
-      setFormValidations(newValidations);
-    } else {
-      const newValidations = {...formValidations, stock_count: { value: value, valid: false }};
-      setFormValidations(newValidations);
-    }
-  }
-
-  const handleImage = (event) => {
-    let value = event.target.value;
-    let regex = /(https?:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/;
-
-    if (regex.test(value)) {
-      const newValidations = {...formValidations, image: { value: value, valid: true }};
-      setFormValidations(newValidations);
-    } else {
-      const newValidations = {...formValidations, image: { value: value, valid: false }};
+      const newValidations = {...formValidations, [event.target.name]: { value: event.target.value, valid: false }};
       setFormValidations(newValidations);
     }
   }
@@ -134,7 +99,12 @@ const NewProduct = (props) => {
       inventoryCount: formValidations.stock_count.value
     }
 
-    props.onSubmit(product);
+    const action = {
+      type: 'ADD_PRODUCT',
+      newProduct: product
+    }
+
+    dispatcher(action);
   }
 
   return (
@@ -148,19 +118,19 @@ const NewProduct = (props) => {
       <CardBody>
         <FormGroup>
           <Label>Name</Label>
-          <Input onChange={handleName} />
+          <Input name="name" onChange={handleInput} />
         </FormGroup>
         <FormGroup>
           <Label>Price</Label>
-          <Input type="number" onChange={handlePrice} />
+          <Input name="price" type="number" onChange={handleInput} />
         </FormGroup>
         <FormGroup>
           <Label>Stock Count</Label>
-          <Input type="number" onChange={handleStockCount} />
+          <Input name="stock_count" type="number" onChange={handleInput} />
         </FormGroup>
         <FormGroup>
           <Label>Image</Label>
-          <Input placeholder="Enter URL of image" onChange={handleImage} />
+          <Input name="image" placeholder="Enter URL of image" onChange={handleInput} />
         </FormGroup>
       </CardBody>
       <CardFooter>

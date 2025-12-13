@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardHeader, CardBody, CardFooter, Button } from 'reactstrap';
-import NewProduct from './NewProduct';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectCart, selectProducts } from '../redux/Selectors';
 
 /*
   Hooks: A way to communicate to some other framework/code
@@ -25,21 +26,24 @@ import NewProduct from './NewProduct';
       obj2.a = 2; // obj.a = 2
 */
 
-function Products(props) {
-  const [ totalCount, setTotalCount ] = useState(0);
-  const [ cart, setCart ] = useState([]);
-  // const [  ] = useState();
+function Products() {
+  const dispatcher = useDispatch();
+
+  const products = useSelector(selectProducts);
+  const cart = useSelector(selectCart);
 
   const addToCart = (product) => {
-    console.log('product being added', product);
-    
-    setTotalCount(totalCount + 1) // Forces React to re-render the component
+    // send action to redux store
+    let action = {
+      type: 'ADD_TO_CART',
+      addedProduct: product
+    }
 
-    let newCart = [ ...cart, product ]; // Rest syntax (spread operator)
-    setCart(newCart); // Add the product to cart
+    dispatcher(action);
   }
 
   const featuredProduct = (product) => {
+    // const disableButton = false;
     const totalProductsInCart = cart.filter(function(item) {
       return item.title === product.title;
     });
@@ -48,7 +52,7 @@ function Products(props) {
 
     console.log(`num of ${product.title} in cart: ${numOfProductsInCart}`);
 
-    const disableButton = numOfProductsInCart === product.inventoryCount;
+    const disableButton = numOfProductsInCart === parseInt(product.inventoryCount);
     
     return (
       <Card key={product.title}>
@@ -66,26 +70,12 @@ function Products(props) {
     )
   }
 
-  const showCart = () => {
-    return cart.map(item => {
-      return (
-        <div>
-          <p>Product Name: {item.title}</p>
-          <p>Product Price: {item.price}</p>
-        </div>
-      )
-    })
-  }
-
   return (
     <div>
       <Card>
         <CardHeader>Product List</CardHeader>
         <CardBody>
-          <h4>Total Items In Cart: {totalCount}</h4>
-          <h5>Cart:</h5>
-          {showCart()}
-          {props.products.map(product =>
+          {products.map(product =>
             featuredProduct(product)
           )}
         </CardBody>

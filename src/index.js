@@ -7,18 +7,22 @@ import Navigation from './components/Navigation';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Shop from './pages/Shop';
 import ProductDetails from './pages/ProductDetails';
+import { Provider } from 'react-redux';
+import Store from './redux/Store';
 
 // Setting up the React Root Element
 const root = ReactDOM.createRoot(document.getElementById('main'));
 root.render(
   <div>
-    <BrowserRouter>
-      <Navigation />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/shop/:productName" element={<ProductDetails />} />
-      </Routes>
-    </BrowserRouter>
+    <Provider store={Store}>
+      <BrowserRouter>
+        <Navigation />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:productName" element={<ProductDetails />} />
+        </Routes>
+      </BrowserRouter>
+    </Provider>
   </div>
 );
