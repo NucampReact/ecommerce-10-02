@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Card, CardHeader, CardBody, CardFooter, Button } from 'reactstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectCart, selectProducts } from '../redux/Selectors';
+import { useNavigate } from 'react-router-dom';
 
 /*
   Hooks: A way to communicate to some other framework/code
@@ -28,6 +29,28 @@ import { selectCart, selectProducts } from '../redux/Selectors';
 
 function Products() {
   const dispatcher = useDispatch();
+  const navigator = useNavigate();
+
+  // Go fetch the products from our API
+  // Then save the products into Redux
+  useEffect(() => {
+    // Make API call
+    fetch('http://localhost:3002/products')
+      .then((response) => {
+        return response.json(); // promise in itself
+      }) // handle fulfillment of a promise
+      .then((products) => {
+        console.log('products are', products);
+        // save the data into redux
+        let action = {
+          type: 'SAVE_PRODUCTS',
+          products: products
+        }
+
+        dispatcher(action);
+      })
+      .catch(() => {}) // handle rejection of a promise
+  }, []) // on initial render
 
   const products = useSelector(selectProducts);
   const cart = useSelector(selectCart);
@@ -65,6 +88,7 @@ function Products() {
         </CardBody>
         <CardFooter>
           <Button disabled={disableButton} onClick={() => addToCart(product)} color="primary">Add to Cart</Button>
+          <Button color="warning" onClick={() => navigator(`/shop/${product.id}`)}>View Details</Button>
         </CardFooter>
       </Card>
     )

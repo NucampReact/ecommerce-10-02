@@ -104,7 +104,18 @@ const NewProduct = (props) => {
       newProduct: product
     }
 
-    dispatcher(action);
+    // Add the new product into our DB
+    fetch('http://localhost:3002/products', {
+      method: 'POST',
+      body: JSON.stringify(product), // turn JS object into JSON
+      headers: {
+        'Content-Type': 'application/json' // json-server is expecting JSON data in the request
+      }
+    })
+      .then(() => {
+        dispatcher(action); // only save into redux is fetch is successful
+      })
+      .catch(() => {})
   }
 
   return (
